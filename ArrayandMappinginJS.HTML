@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Array Map & Sort Project</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7f7f7;
+      padding: 20px;
+    }
+    h2 {
+      color: #333;
+    }
+    button {
+      margin: 5px;
+      padding: 8px 12px;
+      border: none;
+      border-radius: 5px;
+      background: #007bff;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    ul {
+      list-style-type: none;
+      padding: 0;
+    }
+    li {
+      padding: 6px;
+      margin: 4px 0;
+      background: #fff;
+      border-radius: 5px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body>
+
+  <h2>📘 Student Scores Project (Map & Sort)</h2>
+
+  <button onclick="showMapped()">Show Pass/Fail with .map()</button>
+  <button onclick="showSorted()">Arrange by Scores with .sort()</button>
+
+  <h3>Results:</h3>
+  <ul id="output"></ul>
+
+  <script>
+    // Sample data: students with scores
+    const students = [
+      { name: "Alice", score: 45 },
+      { name: "Bob", score: 82 },
+      { name: "Charlie", score: 60 },
+      { name: "Diana", score: 95 },
+      { name: "Eve", score: 30 }
+    ];
+
+    const output = document.getElementById("output");
+
+    // 1. Use map() to add "Pass" or "Fail"
+    function showMapped() {
+      const result = students.map(student => {
+        return {
+          name: student.name,
+          score: student.score,
+          status: student.score >= 50 ? "✅ Pass" : "❌ Fail"
+        };
+      });
+
+      display(result);
+    }
+
+    // 2. Use sort() to arrange by scores (descending)
+    function showSorted() {
+      const sorted = [...students].sort((a, b) => b.score - a.score);
+      display(sorted);
+    }
+
+    // Display results in <ul>
+    function display(list) {
+      output.innerHTML = "";
+      list.forEach(item => {
+        let li = document.createElement("li");
+        li.textContent = item.name + " - " + item.score + (item.status ? " (" + item.status + ")" : "");
+        output.appendChild(li);
+      });
+    }
+  </script>
+
+</body>
+</html>
